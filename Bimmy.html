@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<title>Arsenal FC</title>
+
+<style>
+    body {
+        background-color: red;
+        background-image: url('10.gif');
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-size: cover;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        text-align: center;
+    }
+
+    /* --- CLICKABLE TITLE WITH FOOTBALL ANIMATION --- */
+    h1 {
+        font-size: 3.5rem;
+        background-color: #7CFF7C;
+        border: 4px solid #00A000;
+        padding: 25px 40px;
+        margin: 40px auto;
+        border-radius: 50px;
+        box-shadow: 0 0 20px rgba(0,255,0,0.6);
+        color: green;
+        width: fit-content;
+        position: relative;
+        cursor: pointer;
+        user-select: none;
+        animation: bounce 1.5s infinite ease-in-out;
+        transition: 0.2s;
+    }
+
+    h1:hover {
+        transform: scale(1.05);
+    }
+
+    @keyframes bounce {
+        0%   { transform: translateY(0); }
+        40%  { transform: translateY(-20px); }
+        100% { transform: translateY(0); }
+    }
+
+    h1::after {
+        content: "⚽";
+        position: absolute;
+        top: -10px;
+        right: -20px;
+        font-size: 2rem;
+        animation: roll 2s infinite linear;
+    }
+
+    @keyframes roll {
+        0%   { transform: translateX(0) rotate(0deg); }
+        100% { transform: translateX(20px) rotate(360deg); }
+    }
+
+    /* --- POPUP ANIMATION SCREEN --- */
+    #popup {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.85);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.5s ease;
+        z-index: 999;
+    }
+
+    /* football zoom animation */
+    #popup img {
+        width: 50px;
+        animation: zoom 1s forwards ease-out;
+    }
+
+    @keyframes zoom {
+        0%   { transform: scale(0); opacity: 0; }
+        70%  { transform: scale(4); opacity: 1; }
+        100% { transform: scale(3); opacity: 1; }
+    }
+
+    /* --- TEXT --- */
+    h2, ul li {
+        color: black;
+        font-weight: bold;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    /* --- BIGGER LEFT VERTICAL BUTTON MENU --- */
+    #button-container {
+        position: fixed;
+        left: 20px;
+        top: 150px;
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    button {
+        background-color: red;
+        border: none;
+        color: white;
+        padding: 30px 60px;  /* MUCH BIGGER */
+        font-size: 22px;     /* BIGGER TEXT */
+        cursor: pointer;
+        border-radius: 15px;
+        transition: 0.3s ease;
+        font-weight: bold;
+        width: 200px;        /* WIDER */
+    }
+
+    button:hover {
+        background-color: yellow;
+        color: black;
+        transform: scale(1.1);
+    }
+
+    iframe { display: none; }
+</style>
+</head>
+
+<body>
+
+<!-- POPUP ANIMATION -->
+<div id="popup">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Soccerball.svg">
+</div>
+
+<!-- TEXT CENTERED -->
+<h1 onclick="showPopup()">Arsenal FC</h1>
+
+<h2>Arsenal er en fotballklubb.</h2>
+
+<ul>
+    <li>Arsenal ble stiftet i 1886</li>
+</ul>
+
+<!-- LEFT BUTTON MENU -->
+<div id="button-container">
+    <button onclick="goTo('knapp.html')">Highlights</button>
+    <button onclick="goTo('knapp2.html')">Info</button>
+    <button onclick="goTo('knapp3.html')">Historie</button>
+</div>
+
+<!-- Hidden autoplay audio -->
+<iframe 
+src="https://www.youtube.com/embed/rZKOrIiw_rg?autoplay=1"
+allow="autoplay">
+</iframe>
+
+<script>
+    function goTo(side) {
+        window.location.href = side;
+    }
+
+    function showPopup() {
+        const popup = document.getElementById("popup");
+        popup.style.opacity = "1";
+        popup.style.pointerEvents = "auto";
+
+        // hide after 1.8 seconds
+        setTimeout(() => {
+            popup.style.opacity = "0";
+            popup.style.pointerEvents = "none";
+        }, 1800);
+    }
+</script>
+
+</body>
+</html>

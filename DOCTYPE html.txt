@@ -1,0 +1,5 @@
+<DOCTYPE html>
+<html>
+
+
+<button onclick="window.location.href = 'bimmy-html';">hjem</button>
